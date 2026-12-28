@@ -46,7 +46,7 @@ export function getLandedPerKg(
 export const COMPANY_INFO = {
   name: 'Aiysha Group',
   tagline: 'Suppliers of High-Quality Cotton Waste & Yarn Waste.',
-  subtitle: 'Delivering reliable industrial textile solutions with precision and efficiency.',
+  subtitle: 'Delivering reliable industrial textile solutions with precision & efficiency.',
   motto: 'Quality Fabrics, Trusted By All',
   partnerLine: 'Your Trusted Partner in Quality Textile Solutions',
   values: 'Clean. Reliable. Sustainable.',

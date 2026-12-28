@@ -50,12 +50,12 @@ export function ProductDetailView({
 
   const handleDecrease = () => {
     const base = validQty || product.moqKg;
-    setQuantity(String(Math.max(product.moqKg, base - 50)));
+    setQuantity(String(Math.max(product.moqKg, base - 25)));
   };
 
   const handleIncrease = () => {
     const base = validQty || 0;
-    setQuantity(String(base + 50));
+    setQuantity(String(base + 25));
   };
 
   const handleAddClick = () => {
@@ -69,7 +69,7 @@ export function ProductDetailView({
     'I would like a quote for:',
     `Product: ${product.name}`,
     `Base Rate: ₹${product.pricePerKg} / KG`,
-    `Packing: ₹${product.packingPerKg} / KG`,
+    `Additional Packing Charge: ₹${product.packingPerKg} per kg`,
     `GST: ${product.gstPercent}%`,
     `Approx. Landed Rate: ${formatINR(landedPerKg, 2)} / KG`,
     `Quantity: ${effectiveQty} KG`,
@@ -134,7 +134,7 @@ export function ProductDetailView({
                 </span>
                 <span className="text-sm text-[#525252]">/ KG</span>
                 <span className="text-xs text-[#525252] ml-1 tabular-nums">
-                  + ₹{product.packingPerKg} packing + {product.gstPercent}% GST
+                  + Additional Packing Charge: ₹{product.packingPerKg} per kg + {product.gstPercent}% GST
                 </span>
               </div>
               <div className="mt-2 pt-2 border-t border-[#e5e5e5] flex items-center justify-between text-sm">
@@ -202,7 +202,7 @@ export function ProductDetailView({
                   type="button"
                   onClick={handleDecrease}
                   disabled={effectiveQty <= product.moqKg}
-                  aria-label="Decrease quantity by 50 KG"
+                  aria-label="Decrease quantity by 25 KG"
                   className="w-11 h-11 inline-flex items-center justify-center text-[#111111] hover:bg-[#f5f5f7] disabled:text-[#a3a3a3] disabled:hover:bg-white transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   <Minus className="w-4 h-4" />
@@ -212,7 +212,7 @@ export function ProductDetailView({
                   type="number"
                   inputMode="numeric"
                   min={product.moqKg}
-                  step={10}
+                  step={25}
                   value={quantity}
                   onChange={(e) => setQuantity(e.target.value)}
                   className="w-20 h-11 text-center text-base font-medium text-[#111111] tabular-nums border-x border-[#e5e5e5] focus:outline-none focus:bg-[#f5f5f7]"
@@ -220,7 +220,7 @@ export function ProductDetailView({
                 <button
                   type="button"
                   onClick={handleIncrease}
-                  aria-label="Increase quantity by 50 KG"
+                  aria-label="Increase quantity by 25 KG"
                   className="w-11 h-11 inline-flex items-center justify-center text-[#111111] hover:bg-[#f5f5f7] transition-colors cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
@@ -242,7 +242,7 @@ export function ProductDetailView({
                 <span className="tabular-nums text-[#111111]">{formatINR(materialTotal, 2)}</span>
               </div>
               <div className="flex justify-between">
-                <span>Packing ({effectiveQty} KG × ₹{product.packingPerKg})</span>
+                <span>Additional Packing Charge ({effectiveQty} KG × ₹{product.packingPerKg})</span>
                 <span className="tabular-nums text-[#111111]">{formatINR(packingTotal, 2)}</span>
               </div>
               <div className="flex justify-between">

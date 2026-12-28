@@ -68,7 +68,7 @@ export function QuoteDrawer({
         '',
         ...items.map(
           (item, i) =>
-            `${i + 1}. ${item.product.name} — ${item.quantityKg} KG @ ₹${item.product.pricePerKg}/KG (+ ₹${item.product.packingPerKg} packing + 5% GST ≈ ${formatINR(getLandedPerKg(item.product.pricePerKg), 2)}/KG)`
+            `${i + 1}. ${item.product.name} — ${item.quantityKg} KG @ ₹${item.product.pricePerKg}/KG (+ Additional Packing Charge: ₹${item.product.packingPerKg} per kg + 5% GST ≈ ${formatINR(getLandedPerKg(item.product.pricePerKg), 2)}/KG)`
         ),
         '',
         `Total Quantity: ${totalKg} KG`,
@@ -152,7 +152,7 @@ export function QuoteDrawer({
                       </button>
                     </div>
                     <p className="mt-0.5 text-xs text-[#525252] tabular-nums">
-                      ₹{item.product.pricePerKg}/KG + ₹{item.product.packingPerKg} packing + 5% GST
+                      ₹{item.product.pricePerKg}/KG + Additional Packing Charge: ₹{item.product.packingPerKg} per kg + 5% GST
                     </p>
 
                     <div className="mt-3 flex items-center justify-between gap-2">
@@ -162,10 +162,10 @@ export function QuoteDrawer({
                           onClick={() =>
                             onUpdateQty(
                               item.product.id,
-                              Math.max(item.product.moqKg, item.quantityKg - 50)
+                              Math.max(item.product.moqKg, item.quantityKg - 25)
                             )
                           }
-                          aria-label="Decrease quantity by 50 KG"
+                          aria-label="Decrease quantity by 25 KG"
                           className="w-7 h-7 inline-flex items-center justify-center text-[#111111] hover:bg-[#f5f5f7] cursor-pointer"
                         >
                           <Minus className="w-3.5 h-3.5" />
@@ -175,8 +175,8 @@ export function QuoteDrawer({
                         </span>
                         <button
                           type="button"
-                          onClick={() => onUpdateQty(item.product.id, item.quantityKg + 50)}
-                          aria-label="Increase quantity by 50 KG"
+                          onClick={() => onUpdateQty(item.product.id, item.quantityKg + 25)}
+                          aria-label="Increase quantity by 25 KG"
                           className="w-7 h-7 inline-flex items-center justify-center text-[#111111] hover:bg-[#f5f5f7] cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
@@ -202,7 +202,7 @@ export function QuoteDrawer({
               <span className="tabular-nums font-medium text-[#111111]">{formatINR(baseSubtotal, 2)}</span>
             </div>
             <div className="flex justify-between text-[#525252]">
-              <span>Packing Charges (₹3/KG)</span>
+              <span>Additional Packing Charge (₹3 per kg)</span>
               <span className="tabular-nums font-medium text-[#111111]">{formatINR(packingTotal, 2)}</span>
             </div>
             <div className="flex justify-between text-[#525252]">

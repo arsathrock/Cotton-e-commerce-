@@ -360,7 +360,7 @@ export default function App() {
                       Products &amp; Rates
                     </h2>
                     <p className="mt-1 text-xs sm:text-sm text-[#525252]">
-                      Per KG rate (+ ₹3 packing + 5% GST extra). MOQ: 50 KG.
+                      Per KG rate (Additional Packing Charge: ₹3 per kg + 5% GST extra). MOQ: 25 KG.
                     </p>
                   </div>
 
@@ -614,12 +614,6 @@ export default function App() {
                                   className="text-sm font-medium text-[#111111] hover:text-[#15803d] transition-colors tabular-nums"
                                 >
                                   {COMPANY_INFO.phonePrimaryDisplay}
-                                </a>
-                                <a
-                                  href={COMPANY_INFO.phoneSecondaryHref}
-                                  className="text-sm font-medium text-[#111111] hover:text-[#15803d] transition-colors tabular-nums"
-                                >
-                                  {COMPANY_INFO.phoneSecondaryDisplay}
                                 </a>
                               </div>
                               <div className="text-xs text-[#525252] mt-0.5">
